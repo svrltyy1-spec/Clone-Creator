@@ -242,10 +242,6 @@ export default function Home() {
           )}
         </div>
 
-        {/* Rate badge */}
-        <div style={{ marginTop: 16, background: "white", border: "2.5px solid #111", borderRadius: 999, padding: "5px 18px", fontWeight: 800, fontSize: 12, boxShadow: "2px 2px 0 #111", color: "#333" }}>
-          💎 1 TTD = 10 Robux · Instant delivery
-        </div>
       </div>
     </div>
   );
