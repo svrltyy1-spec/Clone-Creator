@@ -1,13 +1,12 @@
-@import url('https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Pacifico&family=Nunito:wght@400;600;700;800;900&display=swap');
 @import "tailwindcss";
 
 :root {
-  --bg: #d6f5f8;
+  --bg: #b8f0f8;
   --card-bg: #ffffff;
-  --teal: #00c8d7;
-  --teal-dark: #00a8b5;
+  --teal: #00dff0;
+  --teal-dark: #00bcd4;
   --yellow: #f9c906;
-  --yellow-dark: #e0b400;
   --black: #111111;
 }
 
