@@ -1,0 +1,4 @@
+- [Auth route mobile cleanup](auth-route-mobile.md) — auth.ts template imports mobile-auth Zod schemas; strip them for web-only apps or the build fails.
+- [Generated Zod schema naming](zod-schema-naming.md) — orval names the GET /auth/user schema `GetAuthUserResponse`, not `GetCurrentAuthUserResponse`; always verify generated exports before importing.
+- [AuthUser shape fix](auth-user-shape.md) — callback must map OIDC claims to AuthUser shape (username/profileImage/isAdmin), not DB user fields (firstName/email/etc).
+- [OpenAPI nullable top-level](openapi-nullable.md) — `nullable: true` on a top-level object schema causes orval to emit `interface Foo {...} | null` which is invalid TS; use a wrapper schema with `allOf + nullable` instead.
