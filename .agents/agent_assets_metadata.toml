@@ -1,0 +1,26 @@
+uploads = []
+outputs = []
+
+[[generated]]
+id = "JGLdg_3dw0XwoxjIavfli"
+uri = "file://artifacts/cheapbux/public/robot-3d.png"
+type = "image"
+title = "3d cartoon robot mascot teal"
+
+[[generated]]
+id = "aQgaXFWdrM26O4Xd7lPeJ"
+uri = "file://artifacts/cheapbux/public/robux-coin-3d.png"
+type = "image"
+title = "3d gold robux coin"
+
+[[generated]]
+id = "ef6THWNc0uCPkaXHSt6ZQ"
+uri = "file://artifacts/cheapbux/public/rs-badge-3d.png"
+type = "image"
+title = "3d yellow rs badge icon"
+
+[[generated]]
+id = "r8mWZNoddkkMNxi7vow3t"
+uri = "file://artifacts/cheapbux/public/rs-watermark-3d.png"
+type = "image"
+title = "3d teal rs watermark coin"

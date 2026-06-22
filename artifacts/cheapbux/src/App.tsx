@@ -1,64 +1,8 @@
 import { useState } from "react";
 
-const ROBUX_RATE = 80; // Robux per TTD
+const ROBUX_RATE = 10; // 1 TTD = 10 Robux
 
 const QUICK_AMOUNTS = [1, 5, 10, 25, 50, 100];
-
-function RsBadge({ size = 40 }: { size?: number }) {
-  return (
-    <svg width={size} height={size} viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
-      <rect width="40" height="40" rx="8" fill="#f9c906" />
-      <text x="50%" y="54%" dominantBaseline="middle" textAnchor="middle" fill="#111" fontFamily="Nunito, sans-serif" fontWeight="900" fontSize="16">R$</text>
-    </svg>
-  );
-}
-
-function RobuxCoin({ size = 44 }: { size?: number }) {
-  return (
-    <svg width={size} height={size} viewBox="0 0 44 44" fill="none" xmlns="http://www.w3.org/2000/svg">
-      <circle cx="22" cy="22" r="22" fill="#f9c906" />
-      <circle cx="22" cy="22" r="18" fill="#e0b400" />
-      <text x="50%" y="54%" dominantBaseline="middle" textAnchor="middle" fill="#111" fontFamily="Nunito, sans-serif" fontWeight="900" fontSize="14">R$</text>
-    </svg>
-  );
-}
-
-function Robot() {
-  return (
-    <svg width="90" height="110" viewBox="0 0 90 110" fill="none" xmlns="http://www.w3.org/2000/svg">
-      {/* antenna */}
-      <rect x="41" y="0" width="8" height="14" rx="4" fill="#00c8d7" stroke="#111" strokeWidth="2.5" />
-      <circle cx="45" cy="4" r="5" fill="#f9c906" stroke="#111" strokeWidth="2.5" />
-      {/* head */}
-      <rect x="14" y="12" width="62" height="48" rx="12" fill="#00c8d7" stroke="#111" strokeWidth="3" />
-      {/* visor strip */}
-      <rect x="20" y="22" width="50" height="20" rx="6" fill="#111" />
-      {/* eyes */}
-      <circle cx="33" cy="32" r="6" fill="#f9c906" />
-      <circle cx="57" cy="32" r="6" fill="#f9c906" />
-      <circle cx="33" cy="32" r="3" fill="#111" />
-      <circle cx="57" cy="32" r="3" fill="#111" />
-      {/* mouth */}
-      <rect x="30" y="48" width="30" height="6" rx="3" fill="#111" />
-      <rect x="33" y="48" width="5" height="6" rx="0" fill="#00c8d7" />
-      <rect x="42" y="48" width="5" height="6" rx="0" fill="#00c8d7" />
-      <rect x="51" y="48" width="5" height="6" rx="0" fill="#00c8d7" />
-      {/* body */}
-      <rect x="20" y="58" width="50" height="36" rx="10" fill="#00a8b5" stroke="#111" strokeWidth="3" />
-      {/* chest detail */}
-      <rect x="30" y="66" width="30" height="14" rx="5" fill="#00c8d7" stroke="#111" strokeWidth="2" />
-      <circle cx="35" cy="73" r="3" fill="#f9c906" />
-      <circle cx="45" cy="73" r="3" fill="#f9c906" />
-      <circle cx="55" cy="73" r="3" fill="#f9c906" />
-      {/* arms */}
-      <rect x="4" y="60" width="16" height="28" rx="8" fill="#00c8d7" stroke="#111" strokeWidth="2.5" />
-      <rect x="70" y="60" width="16" height="28" rx="8" fill="#00c8d7" stroke="#111" strokeWidth="2.5" />
-      {/* feet */}
-      <rect x="22" y="90" width="18" height="14" rx="6" fill="#00a8b5" stroke="#111" strokeWidth="2.5" />
-      <rect x="50" y="90" width="18" height="14" rx="6" fill="#00a8b5" stroke="#111" strokeWidth="2.5" />
-    </svg>
-  );
-}
 
 function DotBackground() {
   return (
@@ -132,7 +76,11 @@ export default function App() {
         {/* Header / Logo */}
         <div style={{ width: "100%", maxWidth: 620, marginBottom: 32 }}>
           <div style={{ display: "flex", alignItems: "center", gap: 10 }}>
-            <RsBadge size={44} />
+            <img
+              src="/rs-badge-3d.png"
+              alt="R$ Logo"
+              style={{ width: 48, height: 48, objectFit: "contain", filter: "drop-shadow(2px 3px 4px rgba(0,0,0,0.25))" }}
+            />
             <span style={{
               fontFamily: "Nunito, sans-serif",
               fontWeight: 900,
@@ -185,11 +133,19 @@ export default function App() {
           {/* Robot mascot */}
           <div style={{
             position: "absolute",
-            top: -10,
-            right: 24,
-            transform: "translateY(-50%)",
+            top: -64,
+            right: 20,
           }}>
-            <Robot />
+            <img
+              src="/robot-3d.png"
+              alt="Robot mascot"
+              style={{
+                width: 120,
+                height: 120,
+                objectFit: "contain",
+                filter: "drop-shadow(3px 6px 8px rgba(0,0,0,0.3))",
+              }}
+            />
           </div>
 
           {/* You have (TTD) */}
@@ -283,24 +239,32 @@ export default function App() {
             overflow: "hidden",
             marginBottom: 20,
           }}>
-            {/* watermark */}
+            {/* 3D watermark coin */}
             <div style={{
               position: "absolute", right: -10, top: "50%",
               transform: "translateY(-50%)",
-              opacity: 0.18,
+              opacity: 0.22,
               pointerEvents: "none",
             }}>
-              <svg width="120" height="120" viewBox="0 0 120 120" fill="none">
-                <circle cx="60" cy="60" r="58" stroke="#006a75" strokeWidth="6"/>
-                <text x="50%" y="55%" dominantBaseline="middle" textAnchor="middle" fill="#006a75" fontFamily="Nunito, sans-serif" fontWeight="900" fontSize="38">R$</text>
-              </svg>
+              <img
+                src="/rs-watermark-3d.png"
+                alt=""
+                style={{ width: 120, height: 120, objectFit: "contain" }}
+              />
             </div>
 
             <div style={{ fontWeight: 800, fontSize: 14, color: "#004a52", marginBottom: 10 }}>
               You get
             </div>
             <div style={{ display: "flex", alignItems: "center", gap: 10, marginBottom: 10 }}>
-              <RobuxCoin size={48} />
+              <img
+                src="/robux-coin-3d.png"
+                alt="Robux coin"
+                style={{
+                  width: 54, height: 54, objectFit: "contain",
+                  filter: "drop-shadow(2px 4px 6px rgba(0,0,0,0.25))",
+                }}
+              />
               <span style={{
                 fontFamily: "Nunito, sans-serif",
                 fontWeight: 900,
@@ -316,7 +280,7 @@ export default function App() {
               }}>R$</span>
             </div>
             <div style={{ fontSize: 13, fontWeight: 700, color: "#004a52" }}>
-              Sweet! That's {robuxAmount.toLocaleString()} Robux for ${numericValue.toFixed(0)} TTD.
+              Sweet! That's {robuxAmount.toLocaleString()} Robux for ${numericValue % 1 === 0 ? numericValue.toFixed(0) : numericValue.toFixed(2)} TTD.
             </div>
           </div>
 
