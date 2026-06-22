@@ -6,26 +6,11 @@ const QUICK_AMOUNTS = [1, 5, 10, 25, 50, 100];
 function RobuxCoin2D({ size = 52 }: { size?: number }) {
   return (
     <svg width={size} height={size} viewBox="0 0 52 52" fill="none" xmlns="http://www.w3.org/2000/svg">
-      {/* Outer ring shadow */}
       <circle cx="26" cy="28" r="23" fill="#b8860b" />
-      {/* Main coin body */}
       <circle cx="26" cy="26" r="23" fill="url(#coinGrad)" />
-      {/* Inner ring */}
       <circle cx="26" cy="26" r="19" fill="none" stroke="#f0c020" strokeWidth="1.5" strokeDasharray="3 2" />
-      {/* Shine highlight top-left */}
       <ellipse cx="19" cy="18" rx="5" ry="3" fill="white" opacity="0.35" transform="rotate(-30 19 18)" />
-      {/* R$ text */}
-      <text
-        x="50%"
-        y="53%"
-        dominantBaseline="middle"
-        textAnchor="middle"
-        fill="#7a4f00"
-        fontFamily="Nunito, sans-serif"
-        fontWeight="900"
-        fontSize="17"
-        letterSpacing="-0.5"
-      >R$</text>
+      <text x="50%" y="53%" dominantBaseline="middle" textAnchor="middle" fill="#7a4f00" fontFamily="Nunito, sans-serif" fontWeight="900" fontSize="17" letterSpacing="-0.5">R$</text>
       <defs>
         <radialGradient id="coinGrad" cx="35%" cy="30%" r="70%">
           <stop offset="0%" stopColor="#ffe066" />
@@ -39,28 +24,22 @@ function RobuxCoin2D({ size = 52 }: { size?: number }) {
 
 function DotBackground() {
   return (
-    <div
-      style={{
-        position: "fixed",
-        inset: 0,
-        zIndex: 0,
-        backgroundImage: "radial-gradient(circle, #6dd8e8 1.2px, transparent 1.2px)",
-        backgroundSize: "28px 28px",
-        backgroundColor: "#b8f0f8",
-      }}
-    />
+    <div style={{
+      position: "fixed", inset: 0, zIndex: 0,
+      backgroundImage: "radial-gradient(circle, #6dd8e8 1.2px, transparent 1.2px)",
+      backgroundSize: "28px 28px",
+      backgroundColor: "#b8f0f8",
+    }} />
   );
 }
 
 export default function App() {
   const [ttdValue, setTtdValue] = useState<string>("");
-
   const numericValue = parseFloat(ttdValue) || 0;
   const robuxAmount = Math.floor(numericValue * ROBUX_RATE);
 
   const handleQuickAmount = (amount: number) => setTtdValue(amount.toString());
   const handleClear = () => setTtdValue("");
-
   const handleInput = (e: React.ChangeEvent<HTMLInputElement>) => {
     const val = e.target.value;
     if (val === "" || /^\d*\.?\d*$/.test(val)) setTtdValue(val);
@@ -76,7 +55,6 @@ export default function App() {
       <div style={{ position: "fixed", bottom: "22%", left: "5%", width: 44, height: 44, borderRadius: "12px", background: "white", border: "3px solid #111", zIndex: 1 }} />
       <div style={{ position: "fixed", top: "28%", left: "3%", width: 28, height: 28, borderRadius: "8px", background: "white", border: "3px solid #111", zIndex: 1, opacity: 0.7 }} />
 
-      {/* Page content */}
       <div style={{
         position: "relative", zIndex: 2,
         display: "flex", flexDirection: "column",
@@ -85,46 +63,50 @@ export default function App() {
       }}>
         {/* Logo */}
         <div style={{ width: "100%", maxWidth: 620, marginBottom: 32 }}>
-          <div style={{ display: "flex", alignItems: "center", gap: 10 }}>
-            <img src="/rs-badge-3d.png" alt="R$" style={{ width: 48, height: 48, objectFit: "contain", filter: "drop-shadow(2px 3px 4px rgba(0,0,0,0.25))" }} />
-            <span style={{ fontFamily: "Pacifico, cursive", fontSize: 28, color: "#111", letterSpacing: 1 }}>
-              CheapBux
+          <div style={{ display: "flex", alignItems: "center", gap: 12 }}>
+            <img
+              src="/cheapbux-logo-2d.png"
+              alt="CheapBux Logo"
+              style={{ width: 52, height: 52, objectFit: "contain", filter: "drop-shadow(2px 3px 0px rgba(0,0,0,0.3))" }}
+            />
+            <span style={{ fontFamily: "Nunito, sans-serif", fontWeight: 900, fontSize: 32, color: "#111", letterSpacing: 2 }}>
+              CHEAPBUX
             </span>
           </div>
         </div>
 
         {/* Tagline */}
         <div style={{
-          marginBottom: 28, fontSize: 17, fontWeight: 700, color: "#1a5f6a",
+          marginBottom: 28, fontSize: 17, fontWeight: 700, color: "#0a4a55",
           display: "flex", alignItems: "center", gap: 6,
           flexWrap: "wrap", justifyContent: "center", textAlign: "center",
-          fontFamily: "Pacifico, cursive", letterSpacing: 0.3,
+          fontFamily: "Nunito, sans-serif",
         }}>
           Turn your{" "}
-          <span style={{ background: "#f9c906", border: "2px solid #111", borderRadius: 6, padding: "2px 10px", fontFamily: "Pacifico, cursive", fontSize: 14 }}>TTD</span>
+          <span style={{ background: "#f9c906", border: "2px solid #111", borderRadius: 6, padding: "2px 10px", fontWeight: 900, fontSize: 15 }}>TTD</span>
           {" "}into{" "}
-          <span style={{ background: "#00dff0", border: "2px solid #111", borderRadius: 6, padding: "2px 10px", fontFamily: "Pacifico, cursive", fontSize: 14, color: "#0a3d44" }}>ROBUX</span>
+          <span style={{ background: "#00dff0", border: "2px solid #111", borderRadius: 6, padding: "2px 10px", fontWeight: 900, fontSize: 15, color: "#0a3d44" }}>ROBUX</span>
           {" "}the cartoon way.
         </div>
 
         {/* Main Card */}
         <div style={{
-          background: "white",
-          border: "3.5px solid #111",
-          borderRadius: 24,
-          padding: "32px 32px 24px",
-          width: "100%", maxWidth: 620,
-          boxShadow: "6px 6px 0px #111",
-          position: "relative",
+          background: "white", border: "3.5px solid #111", borderRadius: 24,
+          padding: "32px 32px 24px", width: "100%", maxWidth: 620,
+          boxShadow: "6px 6px 0px #111", position: "relative",
         }}>
-          {/* Robot */}
-          <div style={{ position: "absolute", top: -64, right: 20 }}>
-            <img src="/robot-3d.png" alt="Robot" style={{ width: 120, height: 120, objectFit: "contain", filter: "drop-shadow(3px 6px 8px rgba(0,0,0,0.3))" }} />
+          {/* 2D Roblox Avatar */}
+          <div style={{ position: "absolute", top: -72, right: 16 }}>
+            <img
+              src="/roblox-avatar-2d.png"
+              alt="Roblox Avatar"
+              style={{ width: 120, height: 120, objectFit: "contain", filter: "drop-shadow(3px 5px 0px rgba(0,0,0,0.25))" }}
+            />
           </div>
 
           {/* You have (TTD) */}
           <div style={{ marginBottom: 12 }}>
-            <label style={{ fontFamily: "Pacifico, cursive", fontSize: 14, color: "#444", display: "block", marginBottom: 8 }}>
+            <label style={{ fontFamily: "Nunito, sans-serif", fontWeight: 800, fontSize: 15, color: "#444", display: "block", marginBottom: 8 }}>
               You have (TTD)
             </label>
             <div style={{
@@ -189,22 +171,21 @@ export default function App() {
             padding: "20px 24px", position: "relative",
             overflow: "hidden", marginBottom: 20,
           }}>
-            {/* Watermark */}
             <div style={{ position: "absolute", right: -10, top: "50%", transform: "translateY(-50%)", opacity: 0.15, pointerEvents: "none" }}>
               <img src="/rs-watermark-3d.png" alt="" style={{ width: 120, height: 120, objectFit: "contain" }} />
             </div>
 
-            <div style={{ fontFamily: "Pacifico, cursive", fontSize: 13, color: "#004a52", marginBottom: 10 }}>
+            <div style={{ fontFamily: "Nunito, sans-serif", fontWeight: 800, fontSize: 14, color: "#004a52", marginBottom: 10 }}>
               You get
             </div>
             <div style={{ display: "flex", alignItems: "center", gap: 12, marginBottom: 10 }}>
               <RobuxCoin2D size={54} />
-              <span style={{ fontFamily: "Pacifico, cursive", fontSize: 44, color: "#111", lineHeight: 1 }}>
+              <span style={{ fontFamily: "Nunito, sans-serif", fontWeight: 900, fontSize: 44, color: "#111", lineHeight: 1 }}>
                 {robuxAmount.toLocaleString()}
               </span>
-              <span style={{ fontFamily: "Pacifico, cursive", fontSize: 18, color: "#004a52", alignSelf: "flex-end", paddingBottom: 6 }}>R$</span>
+              <span style={{ fontFamily: "Nunito, sans-serif", fontWeight: 800, fontSize: 18, color: "#004a52", alignSelf: "flex-end", paddingBottom: 6 }}>R$</span>
             </div>
-            <div style={{ fontFamily: "Pacifico, cursive", fontSize: 12, color: "#004a52" }}>
+            <div style={{ fontFamily: "Nunito, sans-serif", fontWeight: 700, fontSize: 13, color: "#004a52" }}>
               Sweet! That's {robuxAmount.toLocaleString()} Robux for ${numericValue % 1 === 0 ? numericValue.toFixed(0) : numericValue.toFixed(2)} TTD.
             </div>
           </div>
@@ -215,15 +196,15 @@ export default function App() {
               onClick={handleClear}
               style={{
                 border: "2.5px solid #111", borderRadius: 10,
-                background: "white", fontFamily: "Pacifico, cursive",
-                fontSize: 13, letterSpacing: 1,
+                background: "white", fontFamily: "Nunito, sans-serif",
+                fontWeight: 800, fontSize: 13, letterSpacing: 1,
                 padding: "8px 20px", cursor: "pointer",
                 boxShadow: "2px 2px 0 #111", transition: "all 0.1s",
               }}
               onMouseEnter={e => { (e.currentTarget as HTMLButtonElement).style.background = "#f9c906"; }}
               onMouseLeave={e => { (e.currentTarget as HTMLButtonElement).style.background = "white"; }}
             >
-              Clear
+              CLEAR
             </button>
           </div>
         </div>

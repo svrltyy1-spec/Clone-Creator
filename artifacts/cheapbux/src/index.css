@@ -1,14 +1,5 @@
-@import url('https://fonts.googleapis.com/css2?family=Pacifico&family=Nunito:wght@400;600;700;800;900&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&display=swap');
 @import "tailwindcss";
-
-:root {
-  --bg: #b8f0f8;
-  --card-bg: #ffffff;
-  --teal: #00dff0;
-  --teal-dark: #00bcd4;
-  --yellow: #f9c906;
-  --black: #111111;
-}
 
 * {
   box-sizing: border-box;
@@ -18,9 +9,9 @@
 
 body {
   font-family: 'Nunito', sans-serif;
-  background-color: var(--bg);
+  background-color: #b8f0f8;
   min-height: 100vh;
-  color: var(--black);
+  color: #111111;
 }
 
 #root {

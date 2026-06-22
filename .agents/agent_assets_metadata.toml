@@ -24,3 +24,15 @@ id = "r8mWZNoddkkMNxi7vow3t"
 uri = "file://artifacts/cheapbux/public/rs-watermark-3d.png"
 type = "image"
 title = "3d teal rs watermark coin"
+
+[[generated]]
+id = "xRr2D3jpmDZttKYKVmdno"
+uri = "file://artifacts/cheapbux/public/roblox-avatar-2d.png"
+type = "image"
+title = "2d flat roblox avatar teal"
+
+[[generated]]
+id = "uQOimXD6QcWBXBkZ-K69f"
+uri = "file://artifacts/cheapbux/public/cheapbux-logo-2d.png"
+type = "image"
+title = "cheapbux logo badge 2d flat"
