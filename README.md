@@ -1,15 +1,18 @@
 # CheapBux
 
-A TTD to Robux currency converter with order management. Users can calculate how much Robux they get for their TTD and submit orders. Admins approve orders through a dedicated panel.
+A TTD-to-Robux currency converter with order management. Users pick how much TTD they want to spend (0–100), see exactly how many Robux they'll get, and submit orders. Admins approve or reject orders through a password-protected panel.
+
+**Rate:** 1 TTD = 10 Robux
 
 ## Features
 
-- TTD → Robux converter (1 TTD = 10 Robux)
-- Amount slider (1–100 TTD)
+- TTD → Robux converter with live slider (0–100 TTD)
+- Quick-select amount buttons ($5, $10, $25, $50, $75, $100)
 - User authentication via Replit Auth
 - Order placement with Roblox username
-- Admin panel to approve/reject orders
-- Order status tracking with checkmarks
+- Order history with status badges (pending / approved / rejected)
+- Password-protected admin panel to approve/reject orders
+- Mobile-friendly yellow/white/black UI
 
 ## Stack
 
@@ -29,30 +32,24 @@ A TTD to Robux currency converter with order management. Users can calculate how
 
 ### Environment Variables
 
-```
-DATABASE_URL=postgres://...
-SESSION_SECRET=your-secret-key
-```
+| Variable | Description |
+|---|---|
+| `DATABASE_URL` | PostgreSQL connection string |
+| `SESSION_SECRET` | Secret key for session signing |
+| `ADMIN_PASSWORD` | Password to unlock the admin panel at `/admin` |
 
-### Install dependencies
+### Install & run
 
 ```bash
 pnpm install
-```
 
-### Push database schema
-
-```bash
+# Push DB schema
 pnpm --filter @workspace/db run push
-```
 
-### Run development servers
-
-```bash
-# API server (port from $PORT env var, default routed at /api)
+# Start API server
 pnpm --filter @workspace/api-server run dev
 
-# Web frontend
+# Start frontend
 pnpm --filter @workspace/cheapbux run dev
 ```
 
@@ -60,22 +57,18 @@ pnpm --filter @workspace/cheapbux run dev
 
 ```
 artifacts/
-  api-server/     # Express API backend
-  cheapbux/       # React frontend
+  api-server/      # Express API backend
+  cheapbux/        # React + Vite frontend
 lib/
-  db/             # Drizzle ORM schema + client
-  api-spec/       # OpenAPI specification
+  db/              # Drizzle ORM schema + client
+  api-spec/        # OpenAPI specification
   replit-auth-web/ # Auth hook for frontend
 ```
 
-## Admin Access
+## Admin Panel
 
-Set the `ADMIN_USERNAMES` environment variable to a comma-separated list of Replit usernames that should have admin access:
-
-```
-ADMIN_USERNAMES=yourusername,anotheradmin
-```
+Navigate to `/admin` and enter the `ADMIN_PASSWORD` to unlock the dashboard. From there you can approve or reject pending orders in real time.
 
 ## Deployment
 
-Deploy on Replit — all environment variables are managed via Replit Secrets.
+Designed to run on Replit. Manage all environment variables via Replit Secrets.
