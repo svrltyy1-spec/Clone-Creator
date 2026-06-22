@@ -5,14 +5,27 @@ import { eq } from "drizzle-orm";
 
 const router = Router();
 
-const ADMIN_USERNAMES = (process.env["ADMIN_USERNAMES"] ?? "")
-  .split(",")
-  .map((u) => u.trim())
-  .filter(Boolean);
-
-function isAdmin(username: string) {
-  return ADMIN_USERNAMES.includes(username);
+function checkAdminPassword(req: { headers: Record<string, string | string[] | undefined> }): boolean {
+  const adminPassword = process.env["ADMIN_PASSWORD"];
+  if (!adminPassword) return false;
+  const auth = req.headers["authorization"] as string | undefined;
+  if (!auth?.startsWith("Bearer ")) return false;
+  return auth.slice(7) === adminPassword;
 }
+
+router.post("/admin/auth", (req, res) => {
+  const { password } = req.body as { password?: string };
+  const adminPassword = process.env["ADMIN_PASSWORD"];
+  if (!adminPassword) {
+    res.status(503).json({ error: "Admin password not configured" });
+    return;
+  }
+  if (password === adminPassword) {
+    res.json({ success: true, token: adminPassword });
+  } else {
+    res.status(401).json({ error: "Incorrect password" });
+  }
+});
 
 router.post("/orders", async (req, res) => {
   if (!req.isAuthenticated()) {
@@ -65,7 +78,7 @@ router.get("/orders", async (req, res) => {
 });
 
 router.get("/admin/orders", async (req, res) => {
-  if (!req.isAuthenticated() || !isAdmin(req.user!.username)) {
+  if (!checkAdminPassword(req)) {
     res.status(403).json({ error: "Forbidden" });
     return;
   }
@@ -73,12 +86,11 @@ router.get("/admin/orders", async (req, res) => {
     .select()
     .from(ordersTable)
     .orderBy(ordersTable.createdAt);
-
   res.json(orders);
 });
 
 router.put("/admin/orders/:id/approve", async (req, res) => {
-  if (!req.isAuthenticated() || !isAdmin(req.user!.username)) {
+  if (!checkAdminPassword(req)) {
     res.status(403).json({ error: "Forbidden" });
     return;
   }
@@ -89,15 +101,12 @@ router.put("/admin/orders/:id/approve", async (req, res) => {
     .where(eq(ordersTable.id, id))
     .returning();
 
-  if (!order) {
-    res.status(404).json({ error: "Order not found" });
-    return;
-  }
+  if (!order) { res.status(404).json({ error: "Order not found" }); return; }
   res.json(order);
 });
 
 router.put("/admin/orders/:id/reject", async (req, res) => {
-  if (!req.isAuthenticated() || !isAdmin(req.user!.username)) {
+  if (!checkAdminPassword(req)) {
     res.status(403).json({ error: "Forbidden" });
     return;
   }
@@ -108,10 +117,7 @@ router.put("/admin/orders/:id/reject", async (req, res) => {
     .where(eq(ordersTable.id, id))
     .returning();
 
-  if (!order) {
-    res.status(404).json({ error: "Order not found" });
-    return;
-  }
+  if (!order) { res.status(404).json({ error: "Order not found" }); return; }
   res.json(order);
 });
 

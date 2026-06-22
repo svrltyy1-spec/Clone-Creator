@@ -79,16 +79,14 @@ export default function Home() {
             <span style={{ fontFamily: "Nunito, sans-serif", fontWeight: 900, fontSize: 30, color: "#111", letterSpacing: 2 }}>CHEAPBUX</span>
           </div>
           <div style={{ display: "flex", gap: 10, alignItems: "center" }}>
+            <Link href="/admin">
+              <button style={{ ...navBtnStyle, background: "#111", color: "#f9c906" }}>⚙️ Admin</button>
+            </Link>
             {isAuthenticated ? (
               <>
                 <Link href="/orders">
                   <button style={navBtnStyle}>My Orders</button>
                 </Link>
-                {user?.isAdmin && (
-                  <Link href="/admin">
-                    <button style={{ ...navBtnStyle, background: "#111", color: "#f9c906" }}>Admin</button>
-                  </Link>
-                )}
                 <span style={{ fontWeight: 700, fontSize: 13, color: "#555" }}>@{user?.username}</span>
               </>
             ) : (
